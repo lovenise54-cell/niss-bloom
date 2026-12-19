@@ -342,18 +342,33 @@
       item.innerHTML = `<input type="radio" name="roseColorChoice" id="${id}" value="${name}" ${name === 'Iced Apricot' ? 'checked' : ''}><label for="${id}"><i class="swatch" style="background:${palette[name]}"></i>${name}</label>`;
       roseBox.appendChild(item);
     });
-    ['builderRibbon','builderWrap'].forEach(selectId=>{
-      const select = $(selectId);
-      select.innerHTML = '';
-      colorNames.forEach(name=>{
-        const option = document.createElement('option');
-        option.value = name;
-        option.textContent = name;
-        select.appendChild(option);
-      });
+    const ribbonSelect = $('builderRibbon');
+    ribbonSelect.innerHTML = '';
+    colorNames.forEach(name=>{
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      ribbonSelect.appendChild(option);
     });
+
+    const wrapSelect = $('builderWrap');
+    const wrapOptions = [
+      {name:'Black with gold edge', color:'#000000'},
+      {name:'Pink with gold edge', color:'#df8e94'},
+      {name:'White with gold edge', color:'#ffffff'},
+      {name:'Solid black', color:'#000000'}
+    ];
+    wrapSelect.innerHTML = '';
+    wrapOptions.forEach(item=>{
+      const option = document.createElement('option');
+      option.value = item.name;
+      option.textContent = item.name;
+      wrapSelect.appendChild(option);
+      palette[item.name] = item.color;
+    });
+
     $('builderRibbon').value = 'Ruddy Pink';
-    $('builderWrap').value = 'Iced Apricot';
+    $('builderWrap').value = 'Black with gold edge';
   }
   addColorOptions();
   function updateBuilder(){
